@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Карта возможностей — прототип</title>
+  <style>
+    :root{font-family:Arial,Helvetica,sans-serif;color:#25282d;background:#f4f4f5;font-synthesis:none}
+    *{box-sizing:border-box} body{margin:0;background:#f4f4f5} .phone{width:100%;max-width:360px;min-height:100vh;margin:auto;background:#f4f4f5;overflow:hidden;padding-bottom:22px}
+    .status{height:60px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:15px;font-weight:600}.signals{display:flex;align-items:center;gap:7px;color:#24272b}.wifi{font-size:20px;color:#e5e6e8}.signal{width:0;height:0;border-bottom:15px solid #25282d;border-left:15px solid transparent}.battery{width:10px;height:16px;background:#25282d;border-radius:2px;position:relative}.battery:before{content:'';position:absolute;top:-3px;left:3px;width:4px;height:2px;background:#25282d}
+    .hero{background:#fff;border-radius:0 0 32px 32px;padding:18px 20px 20px}.back{height:48px;font-size:42px;line-height:38px;margin-bottom:23px;font-weight:300}.banner{height:165px;border-radius:17px;background:#031a3c;position:relative;overflow:hidden;margin-bottom:20px}.banner-art{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+    h1{font-size:29px;line-height:1.15;margin:0 0 13px;font-weight:700;letter-spacing:-.7px}.sub{color:#696c72;font-size:14px;margin-bottom:9px}.tabs{display:flex;gap:8px;white-space:nowrap;overflow:hidden}.tab{border:0;border-radius:15px;background:#eee;color:#292c31;font-size:16px;padding:12px 13px}.tab.active{background:#2473f5;color:#fff}
+    .benefits{background:#fff;border-radius:32px;margin-top:8px;padding:28px 20px 30px}.item{display:flex;gap:16px;align-items:flex-start;margin:3px 0 23px}.item:last-child{margin-bottom:0}.icon{width:48px;height:48px;flex:0 0 48px;display:block;object-fit:contain}.item-title{font-size:18px;margin:4px 0 3px}.item-desc{font-size:13px;line-height:1.35;color:#696c72}
+    .form{background:#fff;border-radius:32px 32px 0 0;margin-top:8px;padding:24px 20px 22px}.label{display:block;font-size:13px;line-height:1.25;color:#696c72;margin:0 0 9px}.amount{width:100%;height:52px;border:1px solid #ddd;border-radius:16px;display:flex;align-items:center;padding:0 15px;font-size:19px;font-weight:bold}.range{width:100%;height:20px;margin:-8px 0 0;accent-color:#2473f5;display:block}.limits{display:flex;justify-content:space-between;color:#696c72;font-size:13px;line-height:1.25;margin-top:0}.phone-label{margin-top:30px!important;margin-bottom:9px!important}.tel{height:53px;border:1px solid #ddd;border-radius:16px;display:flex;align-items:center;padding:0 15px;gap:8px;color:#696c72;font-size:20px;cursor:text}.tel:focus-within{border-color:#2473f5}.tel.is-error,.tel.is-error:focus-within{border:2px solid #ed8500}.flag{width:32px;height:32px;border-radius:50%;overflow:hidden;flex:none;background:linear-gradient(to bottom,#f0f0f0 0 33%,#0755b9 33% 66%,#e4002b 66%)}.tel input{border:0;outline:0;background:transparent;color:#25282d;font:inherit;min-width:0;width:100%;padding:0}.tel input::placeholder{color:#696c72;opacity:1}.field-error,.consent-error{color:#d87900;font-size:13px;line-height:1.35;margin-top:5px}.field-error[hidden],.consent-error[hidden]{display:none}.checks{margin-top:48px}.check{display:flex;align-items:flex-start;gap:12px;margin:0 0 18px;font-size:16px;line-height:1.35}.checks>.check:first-child{margin-bottom:3px}.checks>.consent-error{margin:0 0 14px 32px}.check input{appearance:none;flex:none;width:20px;height:20px;border:2px solid #2473f5;border-radius:4px;margin:2px 0 0;cursor:pointer}.check input:checked{background:#2473f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3.2 3.2L13 4.5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px 14px no-repeat;box-shadow:none}.check input.is-error{border-color:#ed8500}.link{color:#2473f5}.continue{margin-top:29px;width:100%;height:52px;border:0;border-radius:17px;background:#2473f5;color:#fff;font-size:19px;font-weight:600;cursor:pointer}.continue:active{background:#155fd8}.form-status{margin:10px 0 0;text-align:center;color:#27804a;font-size:14px}.form-status[hidden]{display:none}.footer{background:#fff;padding:6px 20px 34px;color:#696c72;font-size:13px;line-height:1.4}.rule{height:1px;background:#e4e4e4;margin:8px 0 32px}.contacts{display:flex;align-items:center;gap:16px;color:#25282d;font-size:18px;margin:26px 0}.contacts .icon{width:48px;height:48px;flex:0 0 48px;background:#f0f0f0;border-radius:13px;display:grid;place-items:center;font-size:25px;object-fit:initial}.footlink{display:block;color:#2473f5;font-size:16px;line-height:1.35;margin-top:20px}.homebar{position:fixed;bottom:7px;left:50%;transform:translateX(-50%);width:96px;height:4px;background:#606166;border-radius:5px;pointer-events:none}
+    @media(min-width:361px){.phone{box-shadow:0 0 0 1px #e8e8e8}}
+    .page-two{display:none}.page-two-header{height:88px;background:#fff;border-radius:0 0 32px 32px;display:flex;align-items:flex-end;justify-content:center;padding:0 20px 19px;font-size:18px;font-weight:700}.personal-form{background:#fff;border-radius:32px 32px 0 0;margin-top:8px;padding:20px}.personal-field{margin-bottom:32px}.personal-field label{display:block;color:#696c72;font-size:14px;line-height:1.25;margin:0 0 9px}.personal-field input{width:100%;height:53px;border:1px solid #ddd;border-radius:13px;background:#fff;padding:0 15px;font:20px Arial,Helvetica,sans-serif;color:#25282d;outline:none}.personal-field input::placeholder{color:#696c72;opacity:1}.personal-field input:focus{border-color:#2473f5}.personal-field input.is-error,.personal-field input.is-error:focus{border:1.5px solid #ed8500}.personal-error{color:#d87900;font-size:13px;line-height:1.35;margin-top:5px}.personal-error[hidden]{display:none}.personal-form .continue{margin-top:16px;height:53px;width:100%}.personal-form .rule{margin-top:22px}.page-two[aria-hidden="true"]{display:none}
+    .gos-mark{position:absolute;right:4px;top:14px;width:62px;height:72px}
+    #passport>.flow-card:last-child{border-radius:32px 32px 0 0}
+    #passport>.flow-head{height:88px}
+    .gos-overlay{display:none;position:fixed;inset:0 auto auto 50%;transform:translateX(-50%);width:min(100vw,360px);height:800px;background:#000;z-index:20;color:#fff}.gos-overlay.open{display:block}.gos-overlay .status{background:#000;color:#fff}.gos-overlay .signals{color:#fff}.gos-overlay .signal{border-bottom-color:#fff}.gos-overlay .battery,.gos-overlay .battery:before{background:#fff}.gos-space{height:calc(100% - 88px);position:relative}.gos-space:after{content:'';position:fixed;bottom:calc(60.5% + 8px);left:50%;transform:translateX(-50%);width:50px;height:4px;border-radius:4px;background:#555}.gos-sheet{position:absolute;bottom:0;left:0;right:0;height:60.5%;background:#fff;color:#25282d;border-radius:24px 24px 0 0;padding:24px 20px 52px;overflow:auto}.gos-sheet-title{font-size:23px;line-height:1.2;font-weight:700;margin:0 40px 36px 0}.gos-close{position:absolute;right:20px;top:24px;border:0;background:none;color:#25282d;font-size:32px;line-height:1;cursor:pointer}.gos-step{display:flex;gap:16px;align-items:flex-start;margin:0 0 24px}.gos-step-num,.gos-step-icon{width:48px;height:48px;flex:0 0 48px;background:#f0f0f0;border-radius:14px;display:grid;place-items:center;font-size:18px;font-weight:600}.gos-step-icon{font-size:25px}.gos-step-title{font-size:18px;line-height:1.25}.gos-step-copy{font-size:13px;line-height:1.3;color:#696c72;margin-top:3px}.gos-sheet .primary{position:static;display:block;margin:16px 0 0;width:100%;height:52px}
+    .flow-screen{display:none}.flow-screen[hidden]{display:none!important}.flow-head{height:112px;background:#fff;border-radius:0 0 32px 32px;display:flex;align-items:flex-end;justify-content:center;padding:0 20px 19px;font-size:18px;font-weight:700}.flow-card{background:#fff;border-radius:32px;margin-top:8px;padding:20px}.flow-field{margin-bottom:30px}.flow-field label{display:block;color:#696c72;font-size:14px;margin-bottom:9px}.flow-field input,.flow-field select{width:100%;height:52px;border:1px solid #ddd;border-radius:13px;background:#fff;padding:0 15px;font:18px Arial;color:#25282d}.flow-field input.is-error,.flow-field select.is-error{border:1.5px solid #ed8500}.flow-error{color:#d87900;font-size:13px;margin-top:5px}.flow-error[hidden]{display:none}.flow-banner{background:#fff;padding:0;margin:0;font-size:16px;position:relative;min-height:104px}.flow-banner strong{font-size:18px;font-weight:400;display:block;margin:0 0 3px}.flow-banner p{color:#696c72;margin:0;line-height:1.3;max-width:78%}.flow-link{display:block;color:#2473f5;margin-top:10px;font-size:19px;cursor:pointer}.primary{background:#2473f5;color:#fff;border:0;border-radius:16px;height:53px;width:100%;font-size:19px;font-weight:600}.gov{background:#e5edff;min-height:calc(100vh - 60px);padding:24px 18px}.gov-browser{background:#222;color:white;padding:14px;border-radius:14px;margin-bottom:20px}.gov-panel{background:white;border-radius:20px;padding:26px 22px;text-align:center}.gov-logo{font-size:28px;font-weight:bold;color:#0869a6;margin:22px 0 34px}.gov-logo b{color:#e94264}.gov-input{height:60px!important;background:#f5f6fa!important;border:0!important;margin-bottom:22px}.gov-help{margin:18px 0 26px;color:#1754b4}.sms{background:#e5edff;min-height:calc(100vh - 60px);padding:28px 18px}.sms-panel{background:#fff;border-radius:20px;padding:28px 20px;text-align:center}.sms-cells{display:flex;gap:4px;justify-content:center;margin:24px 0}.sms-cells input{width:34px;height:44px;border:0;border-radius:8px;background:#f4f5f8;text-align:center;font-size:22px}.sms-cells input:focus{outline:2px solid #9bb9e7}.receiving{background:#f2f3f5;border:1px solid #ddd;border-radius:16px;padding:18px;margin-bottom:22px;font-size:18px;font-weight:bold}.receiving small{display:block;font-weight:normal;color:#696c72;margin-top:8px}.disabled input{background:#f4f4f5}.other-select{appearance:auto}.score-top{background:#fff;border-radius:0 0 32px 32px;text-align:center;padding:40px 24px 42px}.score-clock{font-size:72px;color:#687383}.score-list{margin-top:8px;background:#fff;border-radius:32px;padding:24px 20px}.score-row{font-size:18px;margin:12px 0 24px}
+  </style>
+</head>
+<body><main class="phone">
+  <header class="status"><span id="status-time" role="button" tabindex="0" aria-label="Вернуться к первому шагу" style="cursor:pointer">9:30</span><div class="signals"><span class="wifi">◆</span><i class="signal"></i><i class="battery"></i></div></header>
+  <section class="hero"><div class="back" aria-label="Назад">‹</div><div class="banner"><img class="banner-art" src="assets/card-transfer.png" alt="Карта ВТБ, монеты и стрелка перевода"></div><h1>До 200 дней<br>без процентов</h1><div class="sub">Выберите тариф под ваши цели</div><div class="tabs"><button class="tab active">Карта возможностей</button><button class="tab">Резервный лимит</button></div></section>
+  <section class="benefits">
+    <div class="item"><img class="icon" src="assets/benefit-free.png" alt=""><div><div class="item-title">Бесплатно</div><div class="item-desc">Выпуск, обслуживание и доставка</div></div></div>
+    <div class="item"><img class="icon" src="assets/benefit-cart.png" alt=""><div><div class="item-title">До 200 дней без процентов</div><div class="item-desc">На погашение других кредитных карт<br>и до 110 дней — на покупки</div></div></div>
+    <div class="item"><img class="icon" src="assets/benefit-cashback.png" alt=""><div><div class="item-title">Кешбэк до 15% рублями</div><div class="item-desc">Выбирайте категории каждый месяц</div></div></div>
+    <div class="item"><img class="icon" src="assets/benefit-installments.png" alt=""><div><div class="item-title">Беспроцентная рассрочка</div><div class="item-desc">Доступна на покупки по карте<br>со сроком до 24 месяцев</div></div></div>
+  </section>
+  <section class="form"><div class="label">Выберите лимит</div><div class="amount" id="amount">100 000 ₽</div><input class="range" id="limit" type="range" min="30000" max="1000000" step="10000" value="100000"><div class="limits"><span>30 000 ₽</span><span>1 000 000 ₽</span></div>
+    <label class="label phone-label" for="phone-number">Мобильный телефон</label><div class="tel" id="tel"><span class="flag" aria-hidden="true"></span><input id="phone-number" type="tel" inputmode="tel" autocomplete="tel" placeholder="+ 7 (___) ___-__-__" aria-describedby="phone-error"></div><div class="field-error" id="phone-error" role="alert" hidden>Укажите номер телефона</div>
+    <div class="checks"><label class="check"><input id="consent" type="checkbox" aria-describedby="consent-error"><span>Согласен с <span class="link">условиями</span> обработки и использования персональных данных</span></label><div class="consent-error" id="consent-error" role="alert" hidden>Предоставьте согласие для продолжения</div><label class="check"><input type="checkbox"><span>Согласен на <span class="link">получение рекламы</span></span></label></div>
+    <button class="continue" id="continue" type="button">Продолжить</button><p class="form-status" id="form-status" role="status" hidden>Данные заполнены</p>
+  </section>
+  <section class="page-two" id="page-two" aria-hidden="true">
+    <header class="page-two-header">Личные данные</header>
+    <form class="personal-form" onsubmit="return false">
+      <div class="personal-field"><label for="full-name">Фамилия, имя и отчество</label><input id="full-name" type="text" autocomplete="name" aria-describedby="name-error"><div class="personal-error" id="name-error" role="alert" hidden>Укажите ФИО</div></div>
+      <div class="personal-field"><label for="birth-date">Дата рождения</label><input id="birth-date" type="text" inputmode="numeric" placeholder="ДД.ММ.ГГГГ" aria-describedby="birth-error"><div class="personal-error" id="birth-error" role="alert" hidden>Укажите дату рождения</div></div>
+      <button class="continue" id="personal-continue" type="button">Продолжить</button>
+    </form>
+  </section>
+  <section class="flow-screen" id="passport" hidden>
+    <header class="flow-head">Паспортные данные</header>
+    <div class="flow-card"><div class="flow-banner"><strong>Предзаполним анкету за вас</strong><p>Войдите на Госуслуги и предоставьте согласие. Все данные защищены</p><svg class="gos-mark" viewBox="0 0 100 110" aria-label="Госуслуги"><defs><linearGradient id="gos-stroke" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0873b6" offset="0.5"/><stop stop-color="#ef4167" offset="0.8"/></linearGradient></defs><path d="M50 4C45 4 42 5 38 8L13 23C7 27 5 31 5 38V68C5 77 9 83 17 88L42 102C47 105 53 105 58 102L83 88C91 83 95 77 95 68V38C95 31 93 27 87 23L62 8C58 5 55 4 50 4Z" fill="none" stroke="url(#gos-stroke)" stroke-width="6" stroke-linejoin="round"/><text x="50" y="52" text-anchor="middle" font-family="Arial" font-weight="700" font-size="20" fill="#0873b6">ГОС</text><text x="50" y="75" text-anchor="middle" font-family="Arial" font-weight="700" font-size="19" fill="#ef4167">УСЛУГИ</text></svg><a class="flow-link" id="to-gov">На Госуслуги</a></div></div>
+    <div class="flow-card"><div class="flow-field"><label>Серия и номер паспорта</label><input data-required="Укажите серию и номер паспорта"></div><div class="flow-field"><label>Дата выдачи паспорта</label><input placeholder="ДД.ММ.ГГГГ" data-required="Укажите дату выдачи паспорта"></div><div class="flow-field"><label>Код подразделения</label><input placeholder="___-___" data-required="Укажите код подразделения"></div><div class="flow-field"><label>Кем выдан</label><input data-required="Укажите кем выдан паспорт"></div><div class="flow-field"><label>Место рождения</label><input data-required="Укажите место рождения"></div></div>
+    </div><div class="flow-card"><div class="flow-field"><label>Адрес регистрации</label><input data-required="Укажите адрес регистрации"></div><label class="check"><input type="checkbox"><span>Адрес проживания отличается</span></label><label class="check"><input type="checkbox"><span>У меня только временная регистрация</span></label><button class="primary flow-next">Продолжить</button></div>
+  </section>
+  <section class="flow-screen" id="gov" hidden><div class="gov"><div class="gov-browser">×　 ▱　esia.gosuslugi.ru　⋮</div><div class="gov-panel"><div class="gov-logo">ГОС<b>УСЛУГИ</b></div><input class="gov-input" placeholder="Телефон / Email / СНИЛС"><input class="gov-input" type="password" placeholder="Пароль"><div class="gov-help">Восстановить</div><button class="primary" id="gov-login">Войти</button><div class="gov-help">Не удаётся войти?</div></div><div class="gov-help" style="text-align:center">Зарегистрироваться</div></div></section>
+  <section class="flow-screen" id="sms" hidden><div class="sms"><div class="sms-panel"><div class="gov-logo">ГОС<b>УСЛУГИ</b></div><h2>Подтвердите вход по смс</h2><p>Код подтверждения отправлен на номер</p><h2>+ 7 *** ***-**-99</h2><b>Код подтверждения</b><div class="sms-cells" id="sms-cells"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"></div><p>Получить новый код через:</p><b>00:56</b><p class="gov-help">Не могу подтвердить вход</p></div></div></section>
+  <section class="flow-screen" id="received" hidden><header class="flow-head">Паспортные данные</header><div class="flow-card"><div class="receiving" id="receiving-note">◷　Получаем данные из «Госуслуг»<small>Обычно занимает несколько секунд</small></div><div id="passport-received-fields" class="disabled"><div class="flow-field"><label>Серия и номер паспорта</label><input disabled></div><div class="flow-field"><label>Дата выдачи паспорта</label><input disabled placeholder="ДД.ММ.ГГГГ"></div><div class="flow-field"><label>Код подразделения</label><input disabled placeholder="___-___"></div><div class="flow-field"><label>Кем выдан</label><input disabled></div><div class="flow-field"><label>Место рождения</label><input disabled></div><div class="flow-field"><label>Адрес регистрации</label><input disabled></div></div><button class="primary" id="received-next" hidden>Продолжить</button></div></section>
+  <section class="flow-screen" id="other" hidden><header class="flow-head">Прочие данные</header><div class="flow-card"><div class="flow-field"><label>Семейное положение</label><select class="other-select" id="marital"><option value=""></option><option>В браке</option><option>Не состою в браке</option></select><div class="flow-error" hidden>Укажите семейное положение</div></div><div class="flow-field"><label>Дети до 18 лет</label><input value="0"></div><div class="flow-field"><label>Образование</label><select class="other-select" id="education"><option value=""></option><option>Высшее</option><option>Среднее специальное</option><option>Среднее</option></select><div class="flow-error" hidden>Укажите образование</div></div></div><div class="flow-card"><div class="flow-field"><label>Тип дохода</label><select><option>Доход по основному месту работы</option></select></div><div class="flow-field"><label>Место работы</label><input value="ЗАО ВНЕШТОРГПРОМ ИНН 77"></div><div class="flow-field"><label>Стаж на текущем месте работы</label><select><option>Более 1 года</option></select></div></div><div class="flow-card"><div class="flow-field"><label>Доход</label><input value="100 000 ₽"></div><button class="primary" id="other-next">Продолжить</button></div></section>
+  <section class="flow-screen" id="score" hidden><div class="score-top"><div class="score-clock">◷</div><h2>Отправляем заявку<br>на рассмотрение</h2><p>Не закрывайте страницу, обычно<br>занимает менее минуты</p><strong style="font-size:36px">00:00</strong></div><div class="score-list"><div class="score-row">⟳　Дождитесь решения по заявке</div><div class="score-row">▣　Ознакомьтесь с одобренными условиями<br><small>　　Возможно несколько предложений</small></div><div class="score-row">⌖　Выберите способ получения<br><small>　　Бесплатная доставка или через отделение</small></div></div></section>
+  <footer class="footer"><div class="rule"></div><p>Банк ВТБ (ПАО). 2007–2026. Банк ВТБ использует файлы <span class="link">cookie</span> для повышения удобства работы с ВТБ Онлайн. В cookie содержатся данные о прошлых посещениях сайта</p><div class="contacts"><div class="icon">☎</div>Контакты</div><a class="footlink">Уведомление об условиях обработки данных</a><a class="footlink">Положение об организации обработки персональных данных в банке ВТБ (ПАО) (выписка)</a></footer>
+  <div class="homebar"></div>
+</main>
+<div class="gos-overlay" id="gos-overlay" aria-hidden="true"><header class="status"><span>9:30</span><div class="signals"><span class="wifi">◆</span><i class="signal"></i><i class="battery"></i></div></header><div class="gos-space"></div><section class="gos-sheet"><button class="gos-close" id="gos-close" aria-label="Закрыть">×</button><h2 class="gos-sheet-title">Сейчас вы перейдете<br>на сайт Госуслуги</h2><div class="gos-step"><div class="gos-step-num">1</div><div><div class="gos-step-title">Войдите в личный кабинет</div><div class="gos-step-copy">Потребуется логин и пароль Госуслуг</div></div></div><div class="gos-step"><div class="gos-step-num">2</div><div><div class="gos-step-title">Предоставьте доступ<br>к данным</div><div class="gos-step-copy">Анкета заполнится вашими данными из Госуслуг</div></div></div><div class="gos-step"><div class="gos-step-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#25282d" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.5 20 5v7c0 5-3.5 8-8 10-4.5-2-8-5-8-10V5z"/><path d="M12 3v18M15.5 5.2l-3.5 2m6.8 1.2-6.8 3.8m6.5 1-6.5 3.8m4 2-4 2.2"/></svg></div><div><div class="gos-step-title">Ваши данные защищены</div><div class="gos-step-copy">Не передаются третьим лицам и не используются для рекламы</div></div></div><button class="primary" id="gos-proceed">Перейти в Госуслуги</button></section></div>
+<script>
+  const slider=document.getElementById('limit'), amount=document.getElementById('amount');
+  const rubles=n=>new Intl.NumberFormat('ru-RU').format(Number(n)).replace(/\u00a0/g,' ' )+' ₽';
+  slider.addEventListener('input',()=>{amount.textContent=rubles(slider.value)});
+  const phone=document.getElementById('phone-number');
+  const tel=document.getElementById('tel');
+  const phoneError=document.getElementById('phone-error');
+  const consent=document.getElementById('consent');
+  const consentError=document.getElementById('consent-error');
+  const formStatus=document.getElementById('form-status');
+  function clearStatus(){formStatus.hidden=true}
+  function validatePhone(){
+    const digits=phone.value.replace(/\D/g,'');
+    const valid=(digits.length===11 && (digits[0]==='7'||digits[0]==='8')) || digits.length===10;
+    tel.classList.toggle('is-error',!valid);
+    phoneError.hidden=valid;
+    phone.setAttribute('aria-invalid',String(!valid));
+    return valid;
+  }
+  // В прототипе нажатие в поле подставляет номер из сценария.
+  phone.addEventListener('click',()=>{
+    if(!phone.value) phone.value='+ 7 900 999-99-99';
+    validatePhone();clearStatus();
+  });
+  phone.addEventListener('input',()=>{if(!phoneError.hidden)validatePhone();clearStatus()});
+  consent.addEventListener('change',()=>{if(consent.checked){consent.classList.remove('is-error');consentError.hidden=true}clearStatus()});
+  document.getElementById('continue').addEventListener('click',()=>{
+    const validPhone=validatePhone();
+    const validConsent=consent.checked;
+    consent.classList.toggle('is-error',!validConsent);
+    consentError.hidden=validConsent;
+    formStatus.hidden=true;
+    if(!validPhone)phone.focus();
+    if(validPhone&&validConsent){
+      document.querySelector('.hero').hidden=true;
+      document.querySelector('.benefits').hidden=true;
+      document.querySelector('.form').hidden=true;
+      const pageTwo=document.getElementById('page-two');
+      pageTwo.style.display='block';pageTwo.setAttribute('aria-hidden','false');
+      window.scrollTo(0,0);
+    }
+  });
+  const fullName=document.getElementById('full-name');
+  const birthDate=document.getElementById('birth-date');
+  function updatePersonalField(input,errorId){
+    const invalid=!input.value.trim();
+    input.classList.toggle('is-error',invalid);
+    input.setAttribute('aria-invalid',String(invalid));
+    document.getElementById(errorId).hidden=!invalid;
+    return !invalid;
+  }
+  document.getElementById('personal-continue').addEventListener('click',()=>{
+    const nameValid=updatePersonalField(fullName,'name-error');
+    const birthValid=updatePersonalField(birthDate,'birth-error');
+    if(!nameValid)fullName.focus();else if(!birthValid)birthDate.focus();
+  });
+  [fullName,birthDate].forEach(input=>input.addEventListener('input',()=>{
+    if(input.classList.contains('is-error'))updatePersonalField(input,input===fullName?'name-error':'birth-error');
+  }));
+  fullName.addEventListener('click',()=>{if(!fullName.value.trim())fullName.value='Иванов Иван Иванович';updatePersonalField(fullName,'name-error')});
+  birthDate.addEventListener('click',()=>{if(!birthDate.value.trim())birthDate.value='20.12.1993';updatePersonalField(birthDate,'birth-error')});
+  function showFlow(id){
+    document.querySelectorAll('.flow-screen').forEach(section=>{const visible=section.id===id;section.hidden=!visible;section.style.display=visible?'block':'none'});
+    document.querySelector('.hero').hidden=true;document.querySelector('.benefits').hidden=true;document.querySelector('.form').hidden=true;document.getElementById('page-two').style.display='none';document.querySelector('.footer').style.display=id==='gov'||id==='sms'?'none':'block';window.scrollTo(0,0);
+  }
+  function returnToFirstStep(){
+    document.querySelector('.hero').hidden=false;
+    document.querySelector('.benefits').hidden=false;
+    document.querySelector('.form').hidden=false;
+    document.querySelector('.footer').style.display='block';
+    const pageTwo=document.getElementById('page-two');
+    pageTwo.style.display='none';pageTwo.setAttribute('aria-hidden','true');
+    document.querySelectorAll('.flow-screen').forEach(section=>{section.hidden=true;section.style.display='none'});
+    window.scrollTo(0,0);
+  }
+  document.getElementById('status-time').addEventListener('click',returnToFirstStep);
+  document.getElementById('status-time').addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();returnToFirstStep()}});
+  document.getElementById('personal-continue').addEventListener('click',()=>{
+    if(fullName.value.trim()&&birthDate.value.trim())showFlow('passport');
+  });
+  function bindRequired(root){
+    root.querySelectorAll('[data-required]').forEach(input=>{
+      const error=document.createElement('div');error.className='flow-error';error.textContent=input.dataset.required;error.hidden=true;input.insertAdjacentElement('afterend',error);
+      input.addEventListener('input',()=>{if(input.value.trim()){input.classList.remove('is-error');error.hidden=true}});
+      input._validate=()=>{const bad=!input.value.trim();input.classList.toggle('is-error',bad);error.hidden=!bad;return !bad};
+    });
+  }
+  bindRequired(document.getElementById('passport'));
+  const passportExamples=['66 66 999999','01.01.2001','007-007','Отделением по району Фили-','г. Москва','Московская обл., г. Одинцово'];
+  [...document.querySelectorAll('#passport [data-required]')].forEach((input,index)=>input.addEventListener('click',()=>{if(!input.value.trim()){input.value=passportExamples[index];input.dispatchEvent(new Event('input',{bubbles:true}))}}));
+  document.querySelector('.flow-next').addEventListener('click',()=>{let ok=true;document.querySelectorAll('#passport [data-required]').forEach(input=>{ok=input._validate()&&ok});if(ok)showFlow('gov')});
+  const gosOverlay=document.getElementById('gos-overlay');
+  document.getElementById('to-gov').addEventListener('click',()=>{gosOverlay.classList.add('open');gosOverlay.setAttribute('aria-hidden','false')});
+  document.getElementById('gos-close').addEventListener('click',()=>{gosOverlay.classList.remove('open');gosOverlay.setAttribute('aria-hidden','true')});
+  document.getElementById('gos-proceed').addEventListener('click',()=>{gosOverlay.classList.remove('open');gosOverlay.setAttribute('aria-hidden','true');showFlow('gov')});
+  document.getElementById('gov-login').addEventListener('click',()=>{
+    const inputs=[...document.querySelectorAll('#gov .gov-input')];let ok=true;inputs.forEach(input=>{input.classList.toggle('is-error',!input.value.trim());if(!input.value.trim())ok=false;input.oninput=()=>input.classList.toggle('is-error',!input.value.trim())});if(ok)showFlow('sms');
+  });
+  const smsCells=[...document.querySelectorAll('#sms-cells input')];
+  smsCells.forEach((input,index)=>input.addEventListener('input',()=>{if(input.value&&index<smsCells.length-1)smsCells[index+1].focus();if(smsCells.every(cell=>cell.value)){setTimeout(()=>{showFlow('received');setTimeout(()=>{document.getElementById('receiving-note').innerHTML='✓　Данные из «Госуслуг» получены<small>Часть анкеты заполнена автоматически</small>';document.getElementById('passport-received-fields').classList.remove('disabled');const vals=['66 66 999999','01.01.2001','007-007','Отделением по району Фили','г. Москва','Московская обл., г. Одинцово'];document.querySelectorAll('#passport-received-fields input').forEach((field,i)=>{field.disabled=false;field.value=vals[i]});document.getElementById('received-next').hidden=false},3000)},1000)}}));
+  document.getElementById('received-next').addEventListener('click',()=>showFlow('other'));
+  document.getElementById('other-next').addEventListener('click',()=>{let ok=true;[['marital','Укажите семейное положение'],['education','Укажите образование']].forEach(([id])=>{const select=document.getElementById(id),err=select.nextElementSibling,bad=!select.value;select.classList.toggle('is-error',bad);err.hidden=!bad;ok=ok&&!bad});if(ok)showFlow('score')});
+  document.querySelectorAll('.tab').forEach(button=>button.addEventListener('click',()=>{document.querySelector('.tab.active')?.classList.remove('active');button.classList.add('active')}));
+</script></body></html>
